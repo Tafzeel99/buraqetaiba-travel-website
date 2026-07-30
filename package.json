@@ -1,0 +1,30 @@
+{
+  "name": "buraq-e-taiba",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Buraq e Taiba Travel & Tours — premium travel agency website (Next.js 15 + Tailwind CSS v4)",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "flag-icons": "^7.5.0",
+    "framer-motion": "^11.18.2",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.5",
+    "@types/react-dom": "^19.1.5",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^15.3.3",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
+  }
+}
