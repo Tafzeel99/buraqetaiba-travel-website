@@ -94,5 +94,31 @@
     "ziyaratMadinah": true,
     "ziyaratTaif": true,
     "ziyaratBadar": true
+  },
+  {
+    "name": "Fast Umrah",
+    "badge": "Luxury",
+    "badgeGold": false,
+    "location": "Makkah & Madinah",
+    "price": "450000",
+    "days": "14 Days",
+    "flight": "Direct Flight ",
+    "flightDeparture": "Karachi - Jeddah | Medina - Karachi",
+    "hotelMakkah": "Dar Al Eiman",
+    "hotelMakkahDist": "100 M",
+    "hotelMadinah": "Al Aqeeq",
+    "hotelMadinahDist": "300 M",
+    "includeVisa": true,
+    "includeInsurance": true,
+    "includeTickets": true,
+    "includeTransport": true,
+    "includeHotels": true,
+    "ziyaratMakkah": true,
+    "ziyaratMadinah": true,
+    "ziyaratTaif": true,
+    "ziyaratBadar": true,
+    "imageLabel": "Fast Umrah",
+    "imageUrl": "/images/umrah/premium-umrah.jpg",
+    "id": "fast-umrah"
   }
 ]
