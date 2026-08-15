@@ -7,6 +7,7 @@ import { ArrowRight } from "@/components/Icons";
 
 export default async function FeaturedPackages() {
   const packages = await getPackages();
+  const displayPackages = packages.slice(0, 3);
   return (
     <section className="section-pad bg-surface">
       <div className="container-x">
@@ -36,7 +37,7 @@ export default async function FeaturedPackages() {
         </Reveal>
 
         <MobileCarousel gridClassName="sm:grid-cols-2 lg:grid-cols-3">
-          {packages.map((p, i) => (
+          {displayPackages.map((p, i) => (
             <CarouselItem key={p.id || p.name}>
               <Reveal delay={i * 0.08} className="h-full">
                 <PackageCard pkg={p} />
