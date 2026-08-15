@@ -4,16 +4,14 @@ import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/home/Faq";
-import VisaEligibilityChecker from "@/components/visa/VisaEligibilityChecker";
+import VisaSearchList from "@/components/visa/VisaSearchList";
 import { wa } from "@/lib/site";
-import { CheckIcon, ArrowRight, WhatsAppIcon } from "@/components/Icons";
-import Link from "next/link";
-import Flag from "@/components/Flag";
+import { CheckIcon, WhatsAppIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Visa Services & Saudi Eligibility Checker",
+  title: "Visa Services",
   description:
-    "Check Saudi e-Visa & Umrah visa eligibility interactively. Worldwide visa assistance from Karachi — Saudi, UAE, UK, Schengen, Turkey and Malaysia.",
+    "Worldwide visa assistance from Karachi — Saudi Arabia, UAE, UK, Schengen Europe, Türkiye, Malaysia and beyond.",
   alternates: { canonical: "/visa" },
 };
 
@@ -101,14 +99,7 @@ export default function VisaPage() {
         imageAlt="Visa Services — Buraq e Taiba"
       />
 
-      {/* Embedded Saudi Visa Eligibility Checker */}
-      <section className="bg-navy-950 py-12 sm:py-16 border-b border-navy-800">
-        <div className="container-x">
-          <VisaEligibilityChecker />
-        </div>
-      </section>
-
-      {/* visa types */}
+      {/* visa types with live search bar */}
       <section className="section-pad bg-surface">
         <div className="container-x">
           <Reveal>
@@ -130,57 +121,13 @@ export default function VisaPage() {
                   </span>
                 </>
               }
-              lead="Processing times are typical estimates and vary with embassy workload and your profile."
+              lead="Type any country name below or browse our supported visa destinations."
             />
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visas.map((v, i) => (
-              <Reveal key={v.name} delay={(i % 3) * 0.08}>
-                <div className="group flex h-full flex-col rounded-lg2 border border-ink/10 bg-white p-7 shadow-sm2 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md2">
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="grid h-[54px] w-[54px] place-items-center rounded-[14px] border border-ink/10 bg-gradient-to-br from-surface-2 to-white shadow-sm">
-                      <Flag flag={v.flag} className="text-[1.9rem] shadow-sm" />
-                    </span>
-                    <span className="rounded-full bg-primary-500/10 px-3 py-1.5 font-display text-[0.74rem] font-semibold text-primary-500">
-                      {v.time}
-                    </span>
-                  </div>
-                  <h3 className="text-[1.2rem]">{v.name}</h3>
-                  <p className="mt-1 text-[0.92rem] text-ink-soft">{v.note}</p>
-                  <Link
-                    href={`/visa/${v.slug}`}
-                    className="mt-5 inline-flex items-center gap-1.5 font-display text-[0.9rem] font-semibold text-primary-500 hover:text-indigo-600 transition"
-                  >
-                    View Requirements <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* more destinations */}
-      <section className="section-pad pt-0 bg-surface">
-        <div className="container-x">
-          <Reveal>
-            <div className="mb-8 text-center sm:mb-12">
-              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">More Destinations</h2>
-              <p className="mt-2 text-[0.95rem] text-ink-soft sm:text-[1.05rem]">We also process visas for the following countries</p>
-            </div>
-          </Reveal>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-            {otherVisas.map((v, i) => (
-              <Reveal key={v.name} delay={(i % 6) * 0.05}>
-                <Link
-                  href={`/visa/${v.slug}`}
-                  className="flex h-full items-center gap-3 rounded-lg2 border border-ink/10 bg-white p-3.5 shadow-sm transition-all hover:border-primary-500 hover:-translate-y-1 hover:shadow-md2"
-                >
-                  <Flag flag={v.flag} className="text-[1.4rem] shadow-sm" />
-                  <span className="font-medium text-[0.92rem] text-ink">{v.name}</span>
-                </Link>
-              </Reveal>
-            ))}
+          <div className="mt-8">
+            <Reveal delay={0.1}>
+              <VisaSearchList featuredVisas={visas} otherVisas={otherVisas} />
+            </Reveal>
           </div>
         </div>
       </section>

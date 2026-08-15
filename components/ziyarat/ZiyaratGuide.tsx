@@ -3,26 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ZIYARAT_DATA, ZIYARAT_SERVICES, ZiyaratItem } from "@/lib/ziyarat-data";
-import { SparklesIcon, MapPinIcon, SearchIcon } from "@/components/Icons";
+import { SparklesIcon, MapPinIcon } from "@/components/Icons";
 
 export default function ZiyaratGuide() {
   const [activeCategory, setActiveCategory] = useState<"makkah" | "madinah" | "taif" | "badar">("madinah");
   const [viewMode, setViewMode] = useState<"route" | "grid">("route");
-  const [searchQuery, setSearchQuery] = useState("");
   const [selectedZiyarat, setSelectedZiyarat] = useState<ZiyaratItem | null>(null);
 
-  const currentRegionItems = ZIYARAT_DATA.filter((item) => item.category === activeCategory)
+  const filteredItems = ZIYARAT_DATA.filter((item) => item.category === activeCategory)
     .sort((a, b) => (a.stepNumber || 0) - (b.stepNumber || 0));
-
-  const filteredItems = currentRegionItems.filter((item) => {
-    if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
-    return (
-      item.nameUrdu.toLowerCase().includes(q) ||
-      item.nameEnglish.toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q)
-    );
-  });
 
   const getRegionTitle = (cat: typeof activeCategory) => {
     switch (cat) {
@@ -124,8 +113,8 @@ export default function ZiyaratGuide() {
             ))}
           </div>
 
-          {/* View Switcher & Search */}
-          <div className="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+          {/* View Switcher */}
+          <div className="flex items-center gap-3 w-full lg:w-auto justify-center lg:justify-end">
             <div className="flex items-center bg-navy-950 p-1 rounded-2xl border border-navy-700">
               <button
                 type="button"
@@ -145,17 +134,6 @@ export default function ZiyaratGuide() {
               >
                 🎴 Cards
               </button>
-            </div>
-
-            <div className="relative w-44 sm:w-60">
-              <SearchIcon className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search location..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-navy-950 border border-navy-700 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white focus:border-gold-500 outline-none"
-              />
             </div>
           </div>
         </div>
@@ -357,7 +335,7 @@ export default function ZiyaratGuide() {
 
         {filteredItems.length === 0 && (
           <div className="text-center py-12 text-slate-400 text-sm">
-            No Ziyarat location found matching &quot;{searchQuery}&quot;.
+            No Ziyarat location found.
           </div>
         )}
       </div>
