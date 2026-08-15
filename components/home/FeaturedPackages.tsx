@@ -2,10 +2,11 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PackageCard from "@/components/PackageCard";
 import MobileCarousel, { CarouselItem } from "@/components/MobileCarousel";
-import { packages } from "@/lib/content";
+import { getPackages } from "@/lib/db";
 import { ArrowRight } from "@/components/Icons";
 
-export default function FeaturedPackages() {
+export default async function FeaturedPackages() {
+  const packages = await getPackages();
   return (
     <section className="section-pad bg-surface">
       <div className="container-x">
@@ -36,7 +37,7 @@ export default function FeaturedPackages() {
 
         <MobileCarousel gridClassName="sm:grid-cols-2 lg:grid-cols-3">
           {packages.map((p, i) => (
-            <CarouselItem key={p.name}>
+            <CarouselItem key={p.id || p.name}>
               <Reveal delay={i * 0.08} className="h-full">
                 <PackageCard pkg={p} />
               </Reveal>

@@ -12,7 +12,7 @@ import {
   WhatsAppIcon,
 } from "./Icons";
 import { clsx } from "@/lib/clsx";
-import type { Pkg } from "@/lib/content";
+import type { Pkg } from "@/lib/db";
 import { umrahPhotos } from "@/lib/photos";
 
 export default function PackageCard({ pkg }: { pkg: Pkg }) {
@@ -20,9 +20,9 @@ export default function PackageCard({ pkg }: { pkg: Pkg }) {
     <article className="group flex flex-col overflow-hidden rounded-lg2 border border-ink/[0.07] bg-white shadow-sm2 transition-all duration-300 hover:-translate-y-2 hover:border-primary-500/15 hover:shadow-lg2">
       <div className="relative aspect-[16/11] overflow-hidden">
         <div className="absolute inset-0 transition-transform duration-[600ms] ease-out group-hover:scale-110">
-          {umrahPhotos[pkg.name] ? (
+          {pkg.imageUrl || umrahPhotos[pkg.name] ? (
             <Image
-              src={umrahPhotos[pkg.name]}
+              src={pkg.imageUrl || umrahPhotos[pkg.name]}
               alt={pkg.imageLabel}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -48,40 +48,87 @@ export default function PackageCard({ pkg }: { pkg: Pkg }) {
         >
           {pkg.badge}
         </span>
-
-        {/* Wishlist */}
-        <span className="glass-light absolute right-3.5 top-3.5 grid h-[38px] w-[38px] cursor-pointer place-items-center rounded-full text-primary-500 transition-colors duration-200 hover:text-primary-600">
-          <HeartIcon className="h-[18px] w-[18px]" />
+        {/* Duration Badge instead of Heart Icon */}
+        <span className="glass-light absolute right-3.5 top-3.5 flex items-center justify-center rounded-full px-3 py-1.5 font-display text-[0.78rem] font-bold text-ink shadow-sm2 backdrop-blur">
+          {pkg.days}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        {/* Stars — gold for Umrah packages */}
-        <div className="mb-3.5 flex gap-0.5" style={{ color: "#D4AF37" }}>
-          {Array.from({ length: 5 }).map((_, i) => (
-            <StarIcon key={i} className="h-[15px] w-[15px]" />
-          ))}
-        </div>
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
 
-        <h3 className="mb-1 text-[1.22rem] text-ink">{pkg.name}</h3>
-        <p className="mb-4 flex items-center gap-1.5 text-[0.85rem] text-ink-faint">
-          <PinIcon className="h-[15px] w-[15px]" /> {pkg.location}
+        <h3 className="mb-0.5 text-[1.22rem] font-bold text-ink leading-tight">{pkg.name}</h3>
+        <p className="mb-2 flex items-center gap-1.5 text-[0.82rem] text-ink-faint">
+          <PinIcon className="h-[14px] w-[14px]" /> {pkg.location}
         </p>
 
-        <div className="mb-[18px] grid grid-cols-2 gap-3 border-y border-ink/8 py-4">
-          <Meta icon={<CalendarIcon className="h-[17px] w-[17px]" />} label="Duration" value={pkg.nights} />
-          <Meta icon={<PlaneIcon className="h-[17px] w-[17px]" />} label="Flight" value={pkg.flight} />
-          <Meta icon={<HotelIcon className="h-[17px] w-[17px]" />} label="Hotel" value={pkg.hotel} />
-          <Meta icon={<BusIcon className="h-[17px] w-[17px]" />} label={pkg.extra.label} value={pkg.extra.value} />
+        {/* Prices in Separate Boxes */}
+        <div className="grid grid-cols-4 gap-1.5 mb-2">
+          <div className="bg-sky-50/50 border border-sky-100/50 rounded-lg p-1.5 text-center">
+            <span className="block text-[0.58rem] font-bold text-slate-400 uppercase tracking-wider">Sharing</span>
+            <span className="block text-[0.78rem] font-extrabold text-primary-700 mt-0.5 leading-none">{pkg.priceSharing ? pkg.priceSharing.replace(/PKR\s*/i, "") : "-"}</span>
+          </div>
+          <div className="bg-sky-50/50 border border-sky-100/50 rounded-lg p-1.5 text-center">
+            <span className="block text-[0.58rem] font-bold text-slate-400 uppercase tracking-wider">Quad</span>
+            <span className="block text-[0.78rem] font-extrabold text-primary-700 mt-0.5 leading-none">{pkg.priceQuad ? pkg.priceQuad.replace(/PKR\s*/i, "") : "-"}</span>
+          </div>
+          <div className="bg-sky-50/50 border border-sky-100/50 rounded-lg p-1.5 text-center">
+            <span className="block text-[0.58rem] font-bold text-slate-400 uppercase tracking-wider">Triple</span>
+            <span className="block text-[0.78rem] font-extrabold text-primary-700 mt-0.5 leading-none">{pkg.priceTriple ? pkg.priceTriple.replace(/PKR\s*/i, "") : "-"}</span>
+          </div>
+          <div className="bg-sky-50/50 border border-sky-100/50 rounded-lg p-1.5 text-center">
+            <span className="block text-[0.58rem] font-bold text-slate-400 uppercase tracking-wider">Double</span>
+            <span className="block text-[0.78rem] font-extrabold text-primary-700 mt-0.5 leading-none">{pkg.priceDouble ? pkg.priceDouble.replace(/PKR\s*/i, "") : "-"}</span>
+          </div>
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-3.5">
+        {/* Detailed Package Info */}
+        <div className="mb-2.5 space-y-1.5 border-y border-ink/8 py-1.5">
+          <div className="flex items-center gap-2">
+            <span className="grid h-[22px] w-[22px] place-items-center rounded bg-slate-50 text-slate-600"><HotelIcon className="h-3.5 w-3.5" /></span>
+            <div>
+              <span className="block text-[0.62rem] uppercase font-bold text-slate-400 leading-none mb-0.5">Makkah Hotel</span>
+              <span className="text-xs font-bold text-ink leading-none">{pkg.hotelMakkah || "-"} <span className="text-[9px] text-slate-400 font-normal">({pkg.hotelMakkahDist || "-"})</span></span>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="grid h-[22px] w-[22px] place-items-center rounded bg-slate-50 text-slate-600"><HotelIcon className="h-3.5 w-3.5" /></span>
+            <div>
+              <span className="block text-[0.62rem] uppercase font-bold text-slate-400 leading-none mb-0.5">Madina Hotel</span>
+              <span className="text-xs font-bold text-ink leading-none">{pkg.hotelMadinah || "-"} <span className="text-[9px] text-slate-400 font-normal">({pkg.hotelMadinahDist || "-"})</span></span>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="grid h-[22px] w-[22px] place-items-center rounded bg-slate-50 text-slate-600"><PlaneIcon className="h-3.5 w-3.5" /></span>
+            <div>
+              <span className="block text-[0.62rem] uppercase font-bold text-slate-400 leading-none mb-0.5">Flight Details</span>
+              <span className="text-xs font-bold text-ink leading-none">{pkg.flight || "-"}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Package Includes */}
+        <div className="mb-3">
+          <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-ink-faint mb-1.5">Package Includes</span>
+          <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
+            <IncludeItem label="Visa" included={pkg.includeVisa} />
+            <IncludeItem label="Insurance" included={pkg.includeInsurance} />
+            <IncludeItem label="Tickets" included={pkg.includeTickets} />
+            <IncludeItem label="Transport" included={pkg.includeTransport} />
+            <IncludeItem label="Hotels" included={pkg.includeHotels} />
+            <IncludeItem label="Makkah Ziyarat" included={pkg.ziyaratMakkah} />
+            <IncludeItem label="Madina Ziyarat" included={pkg.ziyaratMadinah} />
+            <IncludeItem label="Taif Ziyarat" included={pkg.ziyaratTaif} />
+            <IncludeItem label="Badar Ziyarat" included={pkg.ziyaratBadar} />
+          </div>
+        </div>
+
+        <div className="mt-auto flex items-end justify-between gap-3.5 border-t border-ink/5 pt-2.5">
           <div>
             <span className="text-[0.72rem] font-semibold uppercase tracking-wider text-ink-faint">
-              From / person
+              Starting from
             </span>
             <div
-              className="font-display text-[1.7rem] font-extrabold leading-none"
+              className="font-display text-[1.5rem] font-extrabold leading-none"
               style={{
                 background: "linear-gradient(135deg, #0E69B2, #1F2A86)",
                 WebkitBackgroundClip: "text",
@@ -89,7 +136,7 @@ export default function PackageCard({ pkg }: { pkg: Pkg }) {
                 backgroundClip: "text",
               }}
             >
-              {pkg.price}
+              {pkg.priceSharing ? pkg.priceSharing.replace(/PKR\s*/i, "") : pkg.price.replace(/PKR\s*/i, "")}
             </div>
           </div>
           <a
@@ -104,6 +151,19 @@ export default function PackageCard({ pkg }: { pkg: Pkg }) {
         </div>
       </div>
     </article>
+  );
+}
+
+function IncludeItem({ label, included }: { label: string; included?: boolean }) {
+  return (
+    <div className={clsx("flex items-center gap-1.5 py-0.5", included ? "text-slate-800" : "text-slate-400 opacity-60 line-through")}>
+      {included ? (
+        <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 font-bold text-[9px] border border-emerald-200">✓</span>
+      ) : (
+        <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-slate-50 text-slate-400 font-bold text-[9px] border border-slate-200">✕</span>
+      )}
+      <span className="text-[11px] font-medium leading-none">{label}</span>
+    </div>
   );
 }
 

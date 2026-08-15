@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { wa } from "@/lib/site";
+import { submitInquiryAction } from "@/app/actions";
 import { CheckIcon, ArrowRight, WhatsAppIcon } from "@/components/Icons";
 import { clsx } from "@/lib/clsx";
 
@@ -32,7 +33,7 @@ export default function ContactForm({ defaultService }: { defaultService?: strin
     setErrors((er) => ({ ...er, [k]: false }));
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const next: Errors = {};
     if (!values.name.trim()) next.name = true;
@@ -41,6 +42,15 @@ export default function ContactForm({ defaultService }: { defaultService?: strin
     if (!values.service) next.service = true;
     setErrors(next);
     if (Object.keys(next).length) return;
+
+    // Automatically capture lead in DB
+    await submitInquiryAction({
+      name: values.name,
+      phone: values.phone,
+      email: values.email || undefined,
+      type: "contact",
+      details: `Service: ${values.service} | Message: ${values.message}`,
+    });
 
     const lines = [
       "Assalam-o-Alaikum, I'd like to inquire.",
@@ -69,7 +79,7 @@ export default function ContactForm({ defaultService }: { defaultService?: strin
         </span>
         <h3 className="mb-2 text-ink">Inquiry received!</h3>
         <p className="text-ink-soft">
-          Thank you, {values.name.split(" ")[0] || "friend"}. We&rsquo;ve opened WhatsApp with your details — just hit send, and an advisor will reply shortly.
+          Thank you, {values.name.split(" ")[0] || "friend"}. We&rsquo;ve registered your inquiry in our database and opened WhatsApp with your details.
         </p>
         <a href={wa()} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-lg mt-5">
           <WhatsAppIcon className="h-5 w-5" />

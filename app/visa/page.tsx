@@ -4,15 +4,16 @@ import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/home/Faq";
+import VisaEligibilityChecker from "@/components/visa/VisaEligibilityChecker";
 import { wa } from "@/lib/site";
-import { PassportIcon, GlobeIcon, ShieldIcon, CheckIcon, ArrowRight, WhatsAppIcon } from "@/components/Icons";
+import { CheckIcon, ArrowRight, WhatsAppIcon } from "@/components/Icons";
 import Link from "next/link";
 import Flag from "@/components/Flag";
 
 export const metadata: Metadata = {
-  title: "Visa Services",
+  title: "Visa Services & Saudi Eligibility Checker",
   description:
-    "Worldwide visa assistance from Karachi — Saudi, UAE, UK, Schengen, Turkey and Malaysia. Documentation, appointments and follow-up by visa experts.",
+    "Check Saudi e-Visa & Umrah visa eligibility interactively. Worldwide visa assistance from Karachi — Saudi, UAE, UK, Schengen, Turkey and Malaysia.",
   alternates: { canonical: "/visa" },
 };
 
@@ -99,6 +100,13 @@ export default function VisaPage() {
         image="/images/banners/visa.png"
         imageAlt="Visa Services — Buraq e Taiba"
       />
+
+      {/* Embedded Saudi Visa Eligibility Checker */}
+      <section className="bg-navy-950 py-12 sm:py-16 border-b border-navy-800">
+        <div className="container-x">
+          <VisaEligibilityChecker />
+        </div>
+      </section>
 
       {/* visa types */}
       <section className="section-pad bg-surface">

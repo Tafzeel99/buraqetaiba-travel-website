@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import PackageCard from "@/components/PackageCard";
 import SectionHeader from "@/components/SectionHeader";
-import Placeholder from "@/components/Placeholder";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/home/Faq";
 import CustomUmrahSection from "@/components/home/CustomUmrahSection";
-import { packages, faqs } from "@/lib/content";
+import ZiyaratGuide from "@/components/ziyarat/ZiyaratGuide";
+import { faqs } from "@/lib/content";
+import { getPackages } from "@/lib/db";
 import { CheckIcon, PassportIcon, PlaneIcon, HotelIcon, BusIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Umrah Packages",
+  title: "Umrah Packages & Ziyarat Guide",
   description:
-    "Affordable to 5-star Umrah packages from Karachi — visa, flights, Haram-view hotels, transport and ziyarat, fully managed.",
+    "Affordable to 5-star Umrah packages from Karachi with interactive Ziyarat guide for Makkah, Madinah, Taif & Badar.",
   alternates: { canonical: "/umrah" },
 };
 
@@ -22,7 +24,7 @@ const inclusions = [
   { t: "Return Flights", s: "Direct & connecting options from Karachi." },
   { t: "Hotels", s: "Haram-view & nearby, from 3★ to 5★." },
   { t: "Transport", s: "Airport pickup and inter-city transfers." },
-  { t: "Ziyarat Tours", s: "Guided visits to historic sites." },
+  { t: "Ziyarat Tours", s: "Guided visits to historic sites with expert guiders." },
   { t: "24/7 Support", s: "A dedicated advisor on WhatsApp throughout." },
 ];
 
@@ -33,7 +35,8 @@ const steps = [
   { icon: BusIcon, t: "Travel", s: "We handle visa, hotels & transport. You worship." },
 ];
 
-export default function UmrahPage() {
+export default async function UmrahPage() {
+  const packages = await getPackages();
   return (
     <>
       <PageHero
@@ -71,12 +74,17 @@ export default function UmrahPage() {
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {packages.map((p, i) => (
-              <Reveal key={p.name} delay={i * 0.08}>
+              <Reveal key={p.id || p.name} delay={i * 0.08}>
                 <PackageCard pkg={p} />
               </Reveal>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Interactive Ziyarat Guide below Umrah Packages */}
+      <section className="bg-navy-950 border-y border-navy-800">
+        <ZiyaratGuide />
       </section>
 
       {/* make your own umrah */}
@@ -86,8 +94,15 @@ export default function UmrahPage() {
       <section className="section-pad bg-white">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <div className="overflow-hidden rounded-xl2 shadow-lg2" style={{ aspectRatio: "5 / 4" }}>
-              <Placeholder tone="dark" label="Makkah / Madinah photo" />
+            <div className="relative overflow-hidden rounded-xl2 shadow-lg2" style={{ aspectRatio: "5 / 4" }}>
+              <Image
+                src="/images/umrah/ramadan-special.jpg"
+                alt="Masjid al-Haram, Makkah"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
