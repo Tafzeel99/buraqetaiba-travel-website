@@ -1,24 +1,24 @@
 import Image from "next/image";
+import Link from "next/link";
 import Placeholder from "./Placeholder";
 import { wa } from "@/lib/site";
 import {
-  StarIcon,
-  HeartIcon,
   PinIcon,
-  CalendarIcon,
   PlaneIcon,
   HotelIcon,
-  BusIcon,
   WhatsAppIcon,
+  ArrowRight,
 } from "./Icons";
 import { clsx } from "@/lib/clsx";
 import type { Pkg } from "@/lib/db";
 import { umrahPhotos } from "@/lib/photos";
 
 export default function PackageCard({ pkg }: { pkg: Pkg }) {
+  const detailUrl = `/umrah/${pkg.id}`;
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg2 border border-ink/[0.07] bg-white shadow-sm2 transition-all duration-300 hover:-translate-y-2 hover:border-primary-500/15 hover:shadow-lg2">
-      <div className="relative aspect-[16/11] overflow-hidden">
+      <Link href={detailUrl} className="relative aspect-[16/11] overflow-hidden block">
         <div className="absolute inset-0 transition-transform duration-[600ms] ease-out group-hover:scale-110">
           {pkg.imageUrl || umrahPhotos[pkg.name] ? (
             <Image
@@ -48,15 +48,16 @@ export default function PackageCard({ pkg }: { pkg: Pkg }) {
         >
           {pkg.badge}
         </span>
-        {/* Duration Badge instead of Heart Icon */}
+        {/* Duration Badge */}
         <span className="glass-light absolute right-3.5 top-3.5 flex items-center justify-center rounded-full px-3 py-1.5 font-display text-[0.78rem] font-bold text-ink shadow-sm2 backdrop-blur">
           {pkg.days}
         </span>
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-
-        <h3 className="mb-0.5 text-[1.22rem] font-bold text-ink leading-tight">{pkg.name}</h3>
+        <Link href={detailUrl}>
+          <h3 className="mb-0.5 text-[1.22rem] font-bold text-ink leading-tight hover:text-primary-600 transition-colors">{pkg.name}</h3>
+        </Link>
         <p className="mb-2 flex items-center gap-1.5 text-[0.82rem] text-ink-faint">
           <PinIcon className="h-[14px] w-[14px]" /> {pkg.location}
         </p>
@@ -82,20 +83,44 @@ export default function PackageCard({ pkg }: { pkg: Pkg }) {
         </div>
 
         {/* Detailed Package Info */}
-        <div className="mb-2.5 space-y-1.5 border-y border-ink/8 py-1.5">
-          <div className="flex items-center gap-2">
-            <span className="grid h-[22px] w-[22px] place-items-center rounded bg-slate-50 text-slate-600"><HotelIcon className="h-3.5 w-3.5" /></span>
-            <div>
-              <span className="block text-[0.62rem] uppercase font-bold text-slate-400 leading-none mb-0.5">Makkah Hotel</span>
-              <span className="text-xs font-bold text-ink leading-none">{pkg.hotelMakkah || "-"} <span className="text-[9px] text-slate-400 font-normal">({pkg.hotelMakkahDist || "-"})</span></span>
+        <div className="mb-3 space-y-1.5 border-y border-ink/8 py-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="grid h-[22px] w-[22px] place-items-center rounded bg-slate-50 text-slate-600"><HotelIcon className="h-3.5 w-3.5" /></span>
+              <div>
+                <span className="block text-[0.62rem] uppercase font-bold text-slate-400 leading-none mb-0.5">Makkah Hotel</span>
+                <span className="text-xs font-bold text-ink leading-none">{pkg.hotelMakkah || "-"} <span className="text-[9px] text-slate-400 font-normal">({pkg.hotelMakkahDist || "-"})</span></span>
+              </div>
             </div>
+            {pkg.hotelMakkahDriveLink && (
+              <a
+                href={pkg.hotelMakkahDriveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[10px] font-bold text-primary-600 hover:text-indigo-700 bg-primary-50 px-2 py-0.5 rounded-full border border-primary-200 shrink-0"
+              >
+                📁 Hotel Pics
+              </a>
+            )}
           </div>
-          <div className="flex items-center gap-2">
-            <span className="grid h-[22px] w-[22px] place-items-center rounded bg-slate-50 text-slate-600"><HotelIcon className="h-3.5 w-3.5" /></span>
-            <div>
-              <span className="block text-[0.62rem] uppercase font-bold text-slate-400 leading-none mb-0.5">Madina Hotel</span>
-              <span className="text-xs font-bold text-ink leading-none">{pkg.hotelMadinah || "-"} <span className="text-[9px] text-slate-400 font-normal">({pkg.hotelMadinahDist || "-"})</span></span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="grid h-[22px] w-[22px] place-items-center rounded bg-slate-50 text-slate-600"><HotelIcon className="h-3.5 w-3.5" /></span>
+              <div>
+                <span className="block text-[0.62rem] uppercase font-bold text-slate-400 leading-none mb-0.5">Madina Hotel</span>
+                <span className="text-xs font-bold text-ink leading-none">{pkg.hotelMadinah || "-"} <span className="text-[9px] text-slate-400 font-normal">({pkg.hotelMadinahDist || "-"})</span></span>
+              </div>
             </div>
+            {pkg.hotelMadinahDriveLink && (
+              <a
+                href={pkg.hotelMadinahDriveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[10px] font-bold text-primary-600 hover:text-indigo-700 bg-primary-50 px-2 py-0.5 rounded-full border border-primary-200 shrink-0"
+              >
+                📁 Hotel Pics
+              </a>
+            )}
           </div>
           <div className="flex items-center gap-2">
             <span className="grid h-[22px] w-[22px] place-items-center rounded bg-slate-50 text-slate-600"><PlaneIcon className="h-3.5 w-3.5" /></span>
@@ -106,29 +131,13 @@ export default function PackageCard({ pkg }: { pkg: Pkg }) {
           </div>
         </div>
 
-        {/* Package Includes */}
-        <div className="mb-3">
-          <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-ink-faint mb-1.5">Package Includes</span>
-          <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
-            <IncludeItem label="Visa" included={pkg.includeVisa} />
-            <IncludeItem label="Insurance" included={pkg.includeInsurance} />
-            <IncludeItem label="Tickets" included={pkg.includeTickets} />
-            <IncludeItem label="Transport" included={pkg.includeTransport} />
-            <IncludeItem label="Hotels" included={pkg.includeHotels} />
-            <IncludeItem label="Makkah Ziyarat" included={pkg.ziyaratMakkah} />
-            <IncludeItem label="Madina Ziyarat" included={pkg.ziyaratMadinah} />
-            <IncludeItem label="Taif Ziyarat" included={pkg.ziyaratTaif} />
-            <IncludeItem label="Badar Ziyarat" included={pkg.ziyaratBadar} />
-          </div>
-        </div>
-
-        <div className="mt-auto flex items-end justify-between gap-3.5 border-t border-ink/5 pt-2.5">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-ink/5 pt-3">
           <div>
-            <span className="text-[0.72rem] font-semibold uppercase tracking-wider text-ink-faint">
+            <span className="text-[0.7rem] font-semibold uppercase tracking-wider text-ink-faint">
               Starting from
             </span>
             <div
-              className="font-display text-[1.5rem] font-extrabold leading-none"
+              className="font-display text-[1.4rem] font-extrabold leading-none"
               style={{
                 background: "linear-gradient(135deg, #0E69B2, #1F2A86)",
                 WebkitBackgroundClip: "text",
@@ -139,15 +148,24 @@ export default function PackageCard({ pkg }: { pkg: Pkg }) {
               {pkg.priceSharing ? pkg.priceSharing.replace(/PKR\s*/i, "") : pkg.price.replace(/PKR\s*/i, "")}
             </div>
           </div>
-          <a
-            href={wa(`I'm interested in the ${pkg.name} package.`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-wa btn-sm"
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-            Inquire
-          </a>
+
+          <div className="flex items-center gap-1.5">
+            <Link
+              href={detailUrl}
+              className="btn btn-outline btn-sm px-3 text-xs"
+            >
+              Details <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <a
+              href={wa(`I'm interested in the ${pkg.name} package.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-wa btn-sm px-3"
+            >
+              <WhatsAppIcon className="h-3.5 w-3.5" />
+              Inquire
+            </a>
+          </div>
         </div>
       </div>
     </article>

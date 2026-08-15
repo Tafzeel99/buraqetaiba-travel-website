@@ -15,10 +15,13 @@ export type Pkg = {
   priceDouble?: string;
   days: string; // "20 Days"
   flight: string;
+  flightDeparture?: string;
   hotelMakkah: string;
   hotelMakkahDist: string;
+  hotelMakkahDriveLink?: string;
   hotelMadinah: string;
   hotelMadinahDist: string;
+  hotelMadinahDriveLink?: string;
   // Includes
   includeVisa?: boolean;
   includeInsurance?: boolean;
@@ -164,10 +167,13 @@ function rowToPkg(row: Record<string, unknown>): Pkg {
     priceDouble: row.price_double ? String(row.price_double) : undefined,
     days: String(row.days || ""),
     flight: String(row.flight || ""),
+    flightDeparture: row.flight_departure || row.flightDeparture ? String(row.flight_departure || row.flightDeparture) : undefined,
     hotelMakkah: String(row.hotel_makkah || ""),
     hotelMakkahDist: String(row.hotel_makkah_dist || ""),
+    hotelMakkahDriveLink: row.hotel_makkah_drive_link || row.hotelMakkahDriveLink ? String(row.hotel_makkah_drive_link || row.hotelMakkahDriveLink) : undefined,
     hotelMadinah: String(row.hotel_madinah || ""),
     hotelMadinahDist: String(row.hotel_madinah_dist || ""),
+    hotelMadinahDriveLink: row.hotel_madinah_drive_link || row.hotelMadinahDriveLink ? String(row.hotel_madinah_drive_link || row.hotelMadinahDriveLink) : undefined,
     includeVisa: Boolean(row.include_visa),
     includeInsurance: Boolean(row.include_insurance),
     includeTickets: Boolean(row.include_tickets),
@@ -197,10 +203,13 @@ function pkgToRow(pkg: Pkg) {
     price_double: pkg.priceDouble || null,
     days: pkg.days,
     flight: pkg.flight,
+    flight_departure: pkg.flightDeparture || null,
     hotel_makkah: pkg.hotelMakkah,
     hotel_makkah_dist: pkg.hotelMakkahDist,
+    hotel_makkah_drive_link: pkg.hotelMakkahDriveLink || null,
     hotel_madinah: pkg.hotelMadinah,
     hotel_madinah_dist: pkg.hotelMadinahDist,
+    hotel_madinah_drive_link: pkg.hotelMadinahDriveLink || null,
     include_visa: Boolean(pkg.includeVisa),
     include_insurance: Boolean(pkg.includeInsurance),
     include_tickets: Boolean(pkg.includeTickets),
@@ -237,6 +246,19 @@ export async function getPackages(): Promise<Pkg[]> {
     console.error("Failed to read packages:", error);
     return defaultPackages;
   }
+}
+
+export async function getPackageById(id: string): Promise<Pkg | null> {
+  const packages = await getPackages();
+  const decodedId = decodeURIComponent(id).trim().toLowerCase();
+  return (
+    packages.find(
+      (p) =>
+        p.id.toLowerCase() === decodedId ||
+        p.name.toLowerCase().replace(/\s+/g, "-") === decodedId ||
+        p.name.trim().toLowerCase() === decodedId
+    ) || null
+  );
 }
 
 export async function savePackages(packages: Pkg[]): Promise<boolean> {

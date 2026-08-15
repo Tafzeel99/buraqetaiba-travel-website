@@ -47,10 +47,13 @@ export default function DashboardClient({
   const [priceDouble, setPriceDouble] = useState("");
   const [days, setDays] = useState("14 Days");
   const [flight, setFlight] = useState("PIA / Saudia (Indirect)");
+  const [flightDeparture, setFlightDeparture] = useState("Karachi Departure");
   const [hotelMakkah, setHotelMakkah] = useState("");
   const [hotelMakkahDist, setHotelMakkahDist] = useState("");
+  const [hotelMakkahDriveLink, setHotelMakkahDriveLink] = useState("");
   const [hotelMadinah, setHotelMadinah] = useState("");
   const [hotelMadinahDist, setHotelMadinahDist] = useState("");
+  const [hotelMadinahDriveLink, setHotelMadinahDriveLink] = useState("");
   const [imageUrl, setImageUrl] = useState("/images/umrah/economy-umrah.jpg");
 
   // Includes states
@@ -85,10 +88,13 @@ export default function DashboardClient({
     setPriceDouble("");
     setDays("14 Days");
     setFlight("PIA / Saudia (Indirect)");
+    setFlightDeparture("Karachi Departure");
     setHotelMakkah("");
     setHotelMakkahDist("");
+    setHotelMakkahDriveLink("");
     setHotelMadinah("");
     setHotelMadinahDist("");
+    setHotelMadinahDriveLink("");
     setImageUrl("/images/umrah/economy-umrah.jpg");
     setIncludeVisa(true);
     setIncludeInsurance(true);
@@ -116,10 +122,13 @@ export default function DashboardClient({
     setPriceDouble(pkg.priceDouble || "");
     setDays(pkg.days || "");
     setFlight(pkg.flight || "");
+    setFlightDeparture(pkg.flightDeparture || "Karachi Departure");
     setHotelMakkah(pkg.hotelMakkah || "");
     setHotelMakkahDist(pkg.hotelMakkahDist || "");
+    setHotelMakkahDriveLink(pkg.hotelMakkahDriveLink || "");
     setHotelMadinah(pkg.hotelMadinah || "");
     setHotelMadinahDist(pkg.hotelMadinahDist || "");
+    setHotelMadinahDriveLink(pkg.hotelMadinahDriveLink || "");
     setImageUrl(pkg.imageUrl || "/images/umrah/economy-umrah.jpg");
     setIncludeVisa(!!pkg.includeVisa);
     setIncludeInsurance(!!pkg.includeInsurance);
@@ -157,10 +166,13 @@ export default function DashboardClient({
       priceDouble: priceDouble || undefined,
       days,
       flight,
+      flightDeparture: flightDeparture || undefined,
       hotelMakkah,
       hotelMakkahDist,
+      hotelMakkahDriveLink: hotelMakkahDriveLink || undefined,
       hotelMadinah,
       hotelMadinahDist,
+      hotelMadinahDriveLink: hotelMadinahDriveLink || undefined,
       includeVisa,
       includeInsurance,
       includeTickets,
@@ -340,10 +352,16 @@ export default function DashboardClient({
                     <p className="text-xs text-slate-400">{pkg.location} · {pkg.days}</p>
                     <div className="text-gold-300 font-bold text-lg">{pkg.price}</div>
 
-                    <div className="text-xs text-slate-300 space-y-1 bg-navy-950/60 p-3 rounded-xl border border-navy-800">
+                    <div className="text-xs text-slate-300 space-y-1.5 bg-navy-950/60 p-3 rounded-xl border border-navy-800">
                       <div><strong className="text-slate-400">Makkah Hotel:</strong> {pkg.hotelMakkah} ({pkg.hotelMakkahDist})</div>
                       <div><strong className="text-slate-400">Madinah Hotel:</strong> {pkg.hotelMadinah} ({pkg.hotelMadinahDist})</div>
                       <div><strong className="text-slate-400">Flight:</strong> {pkg.flight}</div>
+                      <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-navy-800/80">
+                        {pkg.ziyaratMakkah && <span className="text-[10px] bg-gold-500/10 text-gold-300 border border-gold-500/20 px-2 py-0.5 rounded-md">🕋 Makkah Ziyarat</span>}
+                        {pkg.ziyaratMadinah && <span className="text-[10px] bg-gold-500/10 text-gold-300 border border-gold-500/20 px-2 py-0.5 rounded-md">🕌 Madinah Ziyarat</span>}
+                        {pkg.ziyaratTaif && <span className="text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2 py-0.5 rounded-md">🏞️ Taif</span>}
+                        {pkg.ziyaratBadar && <span className="text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2 py-0.5 rounded-md">⚔️ Badar</span>}
+                      </div>
                     </div>
                   </div>
 
@@ -606,6 +624,17 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key`}
                   />
                 </div>
 
+                <div className="sm:col-span-2">
+                  <label className="block text-slate-300 mb-1 font-semibold">Makkah Hotel Photos Folder Link (Drive / Gallery Link)</label>
+                  <input
+                    type="url"
+                    placeholder="e.g. https://drive.google.com/drive/folders/your-makkah-folder-id"
+                    value={hotelMakkahDriveLink}
+                    onChange={(e) => setHotelMakkahDriveLink(e.target.value)}
+                    className="w-full bg-navy-950 border border-navy-700 rounded-xl p-3 text-white focus:border-gold-500 outline-none"
+                  />
+                </div>
+
                 <div>
                   <label className="block text-slate-300 mb-1 font-semibold">Madinah Hotel *</label>
                   <input
@@ -627,18 +656,158 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key`}
                     className="w-full bg-navy-950 border border-navy-700 rounded-xl p-3 text-white focus:border-gold-500 outline-none"
                   />
                 </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-slate-300 mb-1 font-semibold">Madinah Hotel Photos Folder Link (Drive / Gallery Link)</label>
+                  <input
+                    type="url"
+                    placeholder="e.g. https://drive.google.com/drive/folders/your-madinah-folder-id"
+                    value={hotelMadinahDriveLink}
+                    onChange={(e) => setHotelMadinahDriveLink(e.target.value)}
+                    className="w-full bg-navy-950 border border-navy-700 rounded-xl p-3 text-white focus:border-gold-500 outline-none"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="block text-slate-300 mb-1 font-semibold">Flight Info *</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Saudia Direct / PIA"
-                  value={flight}
-                  onChange={(e) => setFlight(e.target.value)}
-                  className="w-full bg-navy-950 border border-navy-700 rounded-xl p-3 text-white focus:border-gold-500 outline-none"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-slate-300 mb-1 font-semibold">Flight Info *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Direct Flight / PIA / Saudia"
+                    value={flight}
+                    onChange={(e) => setFlight(e.target.value)}
+                    className="w-full bg-navy-950 border border-navy-700 rounded-xl p-3 text-white focus:border-gold-500 outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-slate-300 mb-1 font-semibold">Flight Departure Subtext</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Karachi Departure / Direct Flights"
+                    value={flightDeparture}
+                    onChange={(e) => setFlightDeparture(e.target.value)}
+                    className="w-full bg-navy-950 border border-navy-700 rounded-xl p-3 text-white focus:border-gold-500 outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Package Inclusions Toggles */}
+              <div className="p-4 bg-navy-950/80 rounded-2xl border border-navy-800 space-y-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-gold-400">
+                  Package Services (Includes)
+                </h4>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <label className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeVisa}
+                      onChange={(e) => setIncludeVisa(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-900 text-gold-500 focus:ring-gold-500"
+                    />
+                    <span>Passport/Visa Processing</span>
+                  </label>
+                  <label className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeInsurance}
+                      onChange={(e) => setIncludeInsurance(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-900 text-gold-500 focus:ring-gold-500"
+                    />
+                    <span>Travel Insurance</span>
+                  </label>
+                  <label className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeTickets}
+                      onChange={(e) => setIncludeTickets(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-900 text-gold-500 focus:ring-gold-500"
+                    />
+                    <span>Air Tickets</span>
+                  </label>
+                  <label className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeTransport}
+                      onChange={(e) => setIncludeTransport(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-900 text-gold-500 focus:ring-gold-500"
+                    />
+                    <span>AC Transport</span>
+                  </label>
+                  <label className="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeHotels}
+                      onChange={(e) => setIncludeHotels(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-900 text-gold-500 focus:ring-gold-500"
+                    />
+                    <span>Hotels Stay</span>
+                  </label>
+                </div>
+              </div>
+
+              {/* Ziyarat Add / Remove Toggles */}
+              <div className="p-4 bg-navy-950/80 rounded-2xl border border-gold-500/30 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                    <span>🕋 Included Ziyarat Tours (Add / Remove)</span>
+                  </h4>
+                  <span className="text-[10px] text-slate-400">Check to include, uncheck to remove</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label className="flex items-center gap-3 text-xs text-slate-200 cursor-pointer bg-navy-900/60 p-2.5 rounded-xl border border-navy-800 hover:border-gold-500/40">
+                    <input
+                      type="checkbox"
+                      checked={ziyaratMakkah}
+                      onChange={(e) => setZiyaratMakkah(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-950 text-gold-500 focus:ring-gold-500"
+                    />
+                    <div>
+                      <span className="font-bold block text-white">🕋 Makkah Holy Ziyarat Tour</span>
+                      <span className="text-[10px] text-slate-400">Include Makkah Ziyarat Excursion</span>
+                    </div>
+                  </label>
+
+                  <label className="flex items-center gap-3 text-xs text-slate-200 cursor-pointer bg-navy-900/60 p-2.5 rounded-xl border border-navy-800 hover:border-gold-500/40">
+                    <input
+                      type="checkbox"
+                      checked={ziyaratMadinah}
+                      onChange={(e) => setZiyaratMadinah(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-950 text-gold-500 focus:ring-gold-500"
+                    />
+                    <div>
+                      <span className="font-bold block text-white">🕌 Madinah Munawwarah Tour</span>
+                      <span className="text-[10px] text-slate-400">Include Madinah Ziyarat Excursion</span>
+                    </div>
+                  </label>
+
+                  <label className="flex items-center gap-3 text-xs text-slate-200 cursor-pointer bg-navy-900/60 p-2.5 rounded-xl border border-navy-800 hover:border-gold-500/40">
+                    <input
+                      type="checkbox"
+                      checked={ziyaratTaif}
+                      onChange={(e) => setZiyaratTaif(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-950 text-gold-500 focus:ring-gold-500"
+                    />
+                    <div>
+                      <span className="font-bold block text-white">🏞️ Taif Historical Excursion</span>
+                      <span className="text-[10px] text-slate-400">Include Taif Day Trip</span>
+                    </div>
+                  </label>
+
+                  <label className="flex items-center gap-3 text-xs text-slate-200 cursor-pointer bg-navy-900/60 p-2.5 rounded-xl border border-navy-800 hover:border-gold-500/40">
+                    <input
+                      type="checkbox"
+                      checked={ziyaratBadar}
+                      onChange={(e) => setZiyaratBadar(e.target.checked)}
+                      className="w-4 h-4 rounded border-navy-700 bg-navy-950 text-gold-500 focus:ring-gold-500"
+                    />
+                    <div>
+                      <span className="font-bold block text-white">⚔️ Badar Battlefield Tour</span>
+                      <span className="text-[10px] text-slate-400">Include Battle of Badr Site</span>
+                    </div>
+                  </label>
+                </div>
               </div>
 
               <div>
